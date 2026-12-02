@@ -1,6 +1,7 @@
 import { ErrorBoundary } from "@/components/common/error-boundary";
 import { PageHeader } from "@/components/common/page-header";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { UserMenu } from "@/features/auth/components/user-menu";
 import { StarterShowcase } from "@/features/starter-demo/components/starter-showcase";
 
 export default function HomePage() {
@@ -14,7 +15,10 @@ export default function HomePage() {
               App Router
             </span>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <UserMenu />
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -22,7 +26,7 @@ export default function HomePage() {
         <PageHeader
           title="Production Starter Foundation"
           badgeText="Ready to Clone"
-          description="Pre-configured with shadcn/ui CLI primitives, CSS design tokens, Zustand state management, Axios + TanStack Query, and React Hook Form + Zod validation."
+          description="Pre-configured with shadcn/ui CLI primitives, CSS design tokens, Zustand state management, Axios + TanStack Query, React Hook Form + Zod validation, and reusable frontend auth scaffolding."
         />
 
         <ErrorBoundary title="Starter showcase failed to render">

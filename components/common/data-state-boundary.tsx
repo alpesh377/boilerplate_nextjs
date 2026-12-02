@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AlertCircle, Inbox, RefreshCw } from "lucide-react";
+import { StateCrossfade } from "@/components/common/state-crossfade";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -32,22 +33,21 @@ export function DataStateBoundary({
   onRetry,
   children,
 }: DataStateBoundaryProps) {
-  if (isLoading) {
-    if (loadingFallback) {
-      return <>{loadingFallback}</>;
-    }
+  let stateKey = "ready";
+  let content: React.ReactNode = children;
 
-    return (
+  if (isLoading) {
+    stateKey = "loading";
+    content = loadingFallback ?? (
       <div className="space-y-3" aria-busy="true" aria-label="Loading content">
         <Skeleton className="h-5 w-1/3" />
         <Skeleton className="h-16 w-full" />
         <Skeleton className="h-16 w-full" />
       </div>
     );
-  }
-
-  if (isError) {
-    return (
+  } else if (isError) {
+    stateKey = "error";
+    content = (
       <Alert variant="destructive">
         <AlertCircle aria-hidden="true" />
         <AlertTitle>Unable to load data</AlertTitle>
@@ -68,10 +68,9 @@ export function DataStateBoundary({
         </AlertDescription>
       </Alert>
     );
-  }
-
-  if (isEmpty) {
-    return (
+  } else if (isEmpty) {
+    stateKey = "empty";
+    content = (
       <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/30 px-6 py-10 text-center">
         <Inbox
           aria-hidden="true"
@@ -86,5 +85,5 @@ export function DataStateBoundary({
     );
   }
 
-  return <>{children}</>;
+  return <StateCrossfade stateKey={stateKey}>{content}</StateCrossfade>;
 }

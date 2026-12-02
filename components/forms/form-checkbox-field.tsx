@@ -7,13 +7,12 @@ import {
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
-import { AlertCircle } from "lucide-react";
+import { AnimatedFieldError } from "@/components/forms/animated-field-error";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
   FieldContent,
   FieldDescription,
-  FieldError,
   FieldLabel,
 } from "@/components/ui/field";
 import { cn } from "@/utils/cn";
@@ -89,12 +88,10 @@ export function FormCheckboxField<
                 )}
               </FieldContent>
             </Field>
-            {fieldState.error && (
-              <FieldError id={errorId} className="flex items-center gap-1.5">
-                <AlertCircle aria-hidden="true" className="size-3.5 shrink-0" />
-                <span>{fieldState.error.message}</span>
-              </FieldError>
-            )}
+            <AnimatedFieldError
+              id={errorId}
+              message={fieldState.error?.message}
+            />
           </div>
         );
       }}

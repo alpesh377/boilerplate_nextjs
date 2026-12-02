@@ -1,6 +1,10 @@
 import type { PaginationParams } from "@/types/api.types";
 
 export const QUERY_KEYS = {
+  auth: {
+    all: ["auth"] as const,
+    me: () => [...QUERY_KEYS.auth.all, "me"] as const,
+  },
   health: {
     all: ["health"] as const,
     status: () => [...QUERY_KEYS.health.all, "status"] as const,

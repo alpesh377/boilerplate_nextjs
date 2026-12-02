@@ -3,6 +3,7 @@
 import * as React from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RefreshCw, RotateCcw } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
@@ -51,8 +52,18 @@ const DESIGN_TOKEN_SWATCHES = [
   { name: "Info", className: "bg-info text-info-foreground" },
 ] as const;
 
+const STAGGER_DELAYS_SEC = [0, 0.055, 0.095, 0.125, 0.145] as const;
+const LIST_ITEM_EASE = [0.23, 1, 0.32, 1] as const;
+
+function getStaggerDelay(index: number): number {
+  return (
+    STAGGER_DELAYS_SEC[Math.min(index, STAGGER_DELAYS_SEC.length - 1)] ?? 0.145
+  );
+}
+
 export function StarterShowcase() {
   const isMounted = useMounted();
+  const prefersReducedMotion = useReducedMotion();
   const [isResetDialogOpen, setIsResetDialogOpen] = React.useState(false);
 
   const isCompactMode = useAppStore((state) => state.isCompactMode);
@@ -342,27 +353,47 @@ export function StarterShowcase() {
                 }}
               >
                 <ul className="space-y-3">
-                  {demoQuery.data?.map((item) => (
-                    <li
-                      key={item.id}
-                      className="rounded-lg border border-border p-3 text-sm"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-medium text-foreground">
-                          {item.fullName}
-                        </span>
-                        <Badge variant="outline">{item.role}</Badge>
-                      </div>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
-                        {item.email} &middot; {formatDate(item.createdAt)}
-                      </p>
-                      {item.notes && (
-                        <p className="mt-2 text-xs text-foreground/80">
-                          {item.notes}
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {demoQuery.data?.map((item, index) => (
+                      <motion.li
+                        key={item.id}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, y: 6 }
+                        }
+                        animate={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 1, y: 0 }
+                        }
+                        exit={{ opacity: 0 }}
+                        transition={{
+                          duration: 0.2,
+                          delay: prefersReducedMotion
+                            ? 0
+                            : getStaggerDelay(index),
+                          ease: LIST_ITEM_EASE,
+                        }}
+                        className="rounded-lg border border-border p-3 text-sm"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-medium text-foreground">
+                            {item.fullName}
+                          </span>
+                          <Badge variant="outline">{item.role}</Badge>
+                        </div>
+                        <p className="mt-0.5 text-xs text-muted-foreground">
+                          {item.email} &middot; {formatDate(item.createdAt)}
                         </p>
-                      )}
-                    </li>
-                  ))}
+                        {item.notes && (
+                          <p className="mt-2 text-xs text-foreground/80">
+                            {item.notes}
+                          </p>
+                        )}
+                      </motion.li>
+                    ))}
+                  </AnimatePresence>
                 </ul>
               </DataStateBoundary>
             </CardContent>

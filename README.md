@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js 16 Production Boilerplate
+
+A reusable, feature-based Next.js App Router starter built for starting new projects quickly with strict TypeScript, design tokens, and a complete client/server state + forms stack.
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack) + React 19 + TypeScript (`strict: true`)
+- **Styling & Theming:** Tailwind CSS v4 + semantic CSS custom properties (`app/globals.css`) + `next-themes`
+- **UI Primitives:** `shadcn/ui` (CLI-installed in `components/ui/`) + `lucide-react` + `sonner`
+- **Client State:** Zustand (`hooks/use-app-store.ts`, `features/*/slices/`)
+- **HTTP & Server State:** Axios (`services/api-client.ts`) + TanStack Query (`services/query-client.ts`, `hooks/use-api.ts`)
+- **Forms & Validation:** React Hook Form + Zod (`components/forms/`, `utils/validation-schemas.ts`)
+
+## Folder Structure
+
+```text
+├── app/                # App Router pages, layouts, globals.css, API routes, error/loading boundaries
+├── components/
+│   ├── ui/             # shadcn/ui primitives (add more with `npx shadcn@latest add <name>`)
+│   ├── providers/      # ThemeProvider, QueryProvider, AppProviders
+│   ├── forms/          # Reusable React Hook Form + Zod field wrappers & SubmitButton
+│   └── common/         # ThemeToggle, PageHeader, ConfirmDialog, DataStateBoundary, ErrorBoundary
+├── features/           # Feature modules (components, hooks, schemas, slices)
+├── hooks/              # Global custom hooks & global Zustand store
+├── services/           # Axios client, TanStack QueryClient, centralized QUERY_KEYS
+├── types/              # Shared TypeScript interfaces & utility types
+└── utils/              # Zod env config, error normalizer, formatters, reusable schemas, cn
+```
 
 ## Getting Started
 
-First, run the development server:
+1. Copy `.env.example` to `.env.local` if you need custom environment values:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Run the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Add additional `shadcn/ui` components via CLI:
+
+   ```bash
+   npx shadcn@latest add <component-name>
+   ```
+
+4. When starting a real project, delete `features/starter-demo/` and `app/api/demo/`, then replace `app/page.tsx` with your landing or dashboard page.
+
+## Verification Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx tsc --noEmit
+npm run lint
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
